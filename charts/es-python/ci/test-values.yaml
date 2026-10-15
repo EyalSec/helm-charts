@@ -1,0 +1,14 @@
+image:
+  repository: registry.example.com/my-service
+  tag: "1.4.2"
+args: ["app.py"]
+containerPort: 8000
+replicaCount: 2
+eyalsec:
+  authorized: true
+  existingSecret: eyalsec-api-key
+  pythonVersion: "3.12"
+podSecurityContext:
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001

@@ -1,0 +1,9 @@
+es-python runs {{ .Values.replicaCount }} pod(s) of {{ include "es-python.fullname" . }} in {{ .Release.Namespace }}.
+
+Each pod installs es-python when it starts and reports to {{ .Values.eyalsec.url }}
+as the machine {{ if .Values.eyalsec.machinePrefix }}{{ .Values.eyalsec.machinePrefix }}{{ else }}{{ .Release.Namespace }}-{{ end }}<pod name>.
+
+Follow an install:
+  kubectl logs -n {{ .Release.Namespace }} {{ include "es-python.fullname" . }}-0 -c install-es-python
+
+Then open your Events page to see what the service reported.

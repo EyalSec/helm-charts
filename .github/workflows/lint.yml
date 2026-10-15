@@ -1,0 +1,28 @@
+name: lint
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.16.2
+      - name: helm lint
+        run: helm lint --strict charts/es-python -f charts/es-python/ci/test-values.yaml
+      - name: Render and validate against the Kubernetes schemas
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar -xz kubeconform
+          helm template demo charts/es-python -f charts/es-python/ci/test-values.yaml > /tmp/rendered.yaml
+          ./kubeconform -strict -summary -kubernetes-version 1.29.0 /tmp/rendered.yaml
+      - name: The chart refuses to render without the authorization and a key
+        run: |
+          ! helm template demo charts/es-python --set image.repository=x
+          ! helm template demo charts/es-python --set image.repository=x --set eyalsec.authorized=true
+      - name: shellcheck the install helper
+        run: shellcheck -s sh charts/es-python/files/es-python-fleet-install.sh

@@ -1,0 +1,69 @@
+# Your Python service's image. It must contain the python3 your service uses,
+# plus curl and bash, which the install step needs.
+image:
+  repository: ""
+  tag: ""
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+# Each pod is one machine on your EyalSec dashboard, named after the pod, so
+# replicas count toward your machine limit one by one.
+replicaCount: 1
+
+# What runs under es-python. The default command is es-python itself, so args
+# are what you would pass to python, for example ["app.py"] or ["-m", "myapp"].
+command: []
+args: []
+workingDir: ""
+
+env: []
+envFrom: []
+
+# A port your service listens on. Set it to get a ClusterIP Service in front of
+# the pods.
+containerPort: null
+service:
+  type: ClusterIP
+  port: 80
+
+resources: {}
+# Applies to both containers. The install step and your service must run as
+# the same user, because es-python's files belong to the user that installed it.
+podSecurityContext: {}
+securityContext: {}
+podAnnotations: {}
+podLabels: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+serviceAccountName: ""
+
+eyalsec:
+  # Your EyalSec address.
+  url: https://eyalsec.com
+
+  # Required: your confirmation that you own the workloads this chart runs, or
+  # are authorized to monitor them. It is the same statement as the tick box on
+  # the Machines page.
+  authorized: false
+
+  # The full-access API key the install step uses. Prefer existingSecret; if
+  # you set apiKey, pass it with --set-file or --set, never in a values file
+  # you commit.
+  apiKey: ""
+  existingSecret: ""
+  existingSecretKey: api-key
+
+  # Machine names are "<prefix><pod name>". The default prefix is
+  # "<namespace>-", so two namespaces running the same release stay apart.
+  machinePrefix: ""
+
+  # 3.9, 3.10, 3.11, 3.12, 3.13 or 3.14. Empty matches the image's python3.
+  pythonVersion: ""
+
+  # Where es-python is installed inside the pod (an emptyDir volume).
+  home: /eyalsec
+
+  # The install step's resources. It downloads and unpacks the runtime.
+  installResources: {}
