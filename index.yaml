@@ -1,0 +1,44 @@
+apiVersion: v1
+entries:
+  es-python:
+  - annotations:
+      artifacthub.io/category: security
+      artifacthub.io/changes: |
+        - kind: added
+          description: First release.
+      artifacthub.io/license: MIT
+      artifacthub.io/links: |
+        - name: Documentation
+          url: https://eyalsec.com/docs/install
+        - name: Use es-python in a container
+          url: https://eyalsec.com/docs/containers
+        - name: Support
+          url: https://eyalsec.com/contact
+    apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-10-15T14:47:59.533181196Z"
+    description: Run a Python service under es-python, the EyalSec Python runtime.
+      An init container installs es-python into each pod, and every pod reports to
+      your EyalSec dashboard as its own machine.
+    digest: bc0d2eb9a1f5452cd7383de3cf68644273eaa91ac2973e9f5b2684241576e984
+    home: https://eyalsec.com
+    icon: https://eyalsec.com/static/icons/icon-192.png
+    keywords:
+    - security
+    - python
+    - appsec
+    - injection
+    - runtime-security
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - email: eyal@eyalsec.com
+      name: Eyal Gabay
+      url: https://eyalsec.com
+    name: es-python
+    sources:
+    - https://github.com/EyalSec/helm-charts
+    type: application
+    urls:
+    - https://github.com/EyalSec/helm-charts/releases/download/es-python-1.0.0/es-python-1.0.0.tgz
+    version: 1.0.0
+generated: "2026-10-15T14:47:59.533191395Z"
