@@ -2,7 +2,6 @@ title: EyalSec Helm charts
 description: Run a Python service on Kubernetes under es-python, real-time protection for Python. Each pod reports to your EyalSec dashboard as its own machine.
 url: https://eyalsec.github.io
 baseurl: /helm-charts
-image: https://eyalsec.github.io/assets/og-cover.png
 twitter:
   username: EyalSec
   card: summary_large_image
@@ -13,3 +12,12 @@ social:
     - https://www.linkedin.com/company/eyalsec/
     - https://x.com/eyalsec
 logo: https://eyalsec.github.io/assets/icon-192.png
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: https://eyalsec.github.io/assets/og-cover.png
+        width: 1200
+        height: 630
+        alt: "EyalSec: a secure Python"
